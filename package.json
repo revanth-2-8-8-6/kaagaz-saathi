@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node server/index.js",
     "test": "node --test test/*.test.js",
-    "lint": "node --check server/config.js server/parsers.js server/schemes.js server/engine.js server/index.js public/js/app.js"
+    "lint": "node --check server/config.js server/parsers.js server/schemes.js server/engine.js server/auth.js server/rateLimit.js server/store.js server/index.js public/js/app.js"
   },
   "keywords": [
     "civic-tech",

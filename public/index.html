@@ -2,8 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kaagaz Saathi — Multilingual Loan &amp; Document Assistant</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Kaagaz Saathi — Multilingual Loan &amp; Document Companion</title>
   <link rel="stylesheet" href="/css/styles.css" />
 </head>
 <body>
@@ -12,32 +14,55 @@
       <div class="brand-mark" aria-hidden="true">KS</div>
       <div>
         <h1>Kaagaz Saathi <span class="brand-sub">कागज़ साथी · కాగజ్ సాథీ</span></h1>
-        <p class="tagline" id="tagline">Voice &amp; chat loan document readiness in English, Hindi &amp; Telugu</p>
+        <p class="tagline">Multilingual civic loan &amp; document readiness companion</p>
       </div>
     </div>
+
     <div class="controls">
-      <span class="status-pill" id="engineStatus" title="Engine mode">Checking mode...</span>
+      <span class="status-pill" id="engineStatus" title="AI engine status">Checking engine...</span>
       <div class="lang-switch" role="group" aria-label="Language selector">
-        <button type="button" class="lang-btn active" data-lang="en">English</button>
+        <button type="button" class="lang-btn active" data-lang="en">EN</button>
         <button type="button" class="lang-btn" data-lang="hi">हिन्दी</button>
         <button type="button" class="lang-btn" data-lang="te">తెలుగు</button>
+      </div>
+      <div id="authControls" class="auth-controls">
+        <button type="button" id="openAuthBtn" class="auth-btn">Sign In</button>
       </div>
     </div>
   </header>
 
+  <div class="stepper-bar" aria-label="Application progress">
+    <div class="stepper-inner">
+      <div class="step-dot active" data-step="1"><span>1</span> Loan</div>
+      <div class="step-line"></div>
+      <div class="step-dot" data-step="2"><span>2</span> Stage</div>
+      <div class="step-line"></div>
+      <div class="step-dot" data-step="3"><span>3</span> Amount</div>
+      <div class="step-line"></div>
+      <div class="step-dot" data-step="4"><span>4</span> Income</div>
+      <div class="step-line"></div>
+      <div class="step-dot" data-step="5"><span>5</span> Bank</div>
+      <div class="step-line"></div>
+      <div class="step-dot" data-step="6"><span>✓</span> Ready</div>
+    </div>
+  </div>
+
   <main class="layout">
-    <section class="chat-panel" aria-label="Conversation">
+    <section id="chatView" class="chat-panel app-view active" aria-label="Conversation">
       <div class="chat-header">
-        <span id="stepBadge" class="step-badge">Step 1 of 5</span>
+        <div class="chat-header-left">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="stepBadge" class="step-badge">Step 1 of 5</span>
+        </div>
         <div class="chat-actions">
-          <button type="button" id="ttsToggle" class="ghost-btn" aria-pressed="false">🔊 Voice Off</button>
-          <button type="button" id="restartBtn" class="ghost-btn">↺ Restart</button>
+          <button type="button" id="ttsToggle" class="ghost-btn" aria-pressed="false">🔇 Voice Off</button>
+          <button type="button" id="restartBtn" class="ghost-btn">↺ Reset</button>
         </div>
       </div>
 
       <div id="messages" class="messages" role="log" aria-live="polite"></div>
 
-      <div id="quickReplies" class="quick-replies" aria-label="Suggested answers"></div>
+      <div id="quickReplies" class="quick-replies" aria-label="Quick reply options"></div>
 
       <form id="chatForm" class="composer">
         <button type="button" id="micBtn" class="mic-btn" title="Speak your answer" aria-label="Voice input">🎤</button>
@@ -46,30 +71,109 @@
           id="chatInput"
           maxlength="500"
           autocomplete="off"
-          placeholder="Type or speak in English, Hindi, or Telugu..."
+          placeholder="Type or speak in English, हिन्दी, or తెలుగు..."
           aria-label="Message input"
         />
         <button type="submit" id="sendBtn" class="send-btn">Send</button>
       </form>
     </section>
 
-    <aside class="checklist-panel" aria-label="Document Checklist">
-      <div class="checklist-header">
-        <h2 id="checklistTitle">Bank-Ready Document Checklist</h2>
-        <button type="button" id="printBtn" class="primary-btn" disabled>Print / Save Summary</button>
+    <aside id="sideView" class="side-panel app-view" aria-label="Checklist and Saved Vault">
+      <div class="panel-tabs" role="tablist">
+        <button type="button" class="panel-tab active" data-tab="checklist" role="tab" aria-selected="true">
+          Document Checklist
+        </button>
+        <button type="button" class="panel-tab" data-tab="saved" role="tab" aria-selected="false">
+          Saved Vault <span id="savedCountBadge" class="count-badge">0</span>
+        </button>
       </div>
-      <div id="checklistBody" class="checklist-body">
-        <div class="empty-state" id="emptyChecklist">
-          <p>Answer the 5 quick questions on the left to generate your personalized bank document checklist.</p>
-          <ul>
-            <li>Works for Education, Business (MUDRA), Agriculture (KCC), and Home loans.</li>
-            <li>Detects collateral-free limits automatically.</li>
-            <li>Provides recovery steps if a bank rejected your application.</li>
-          </ul>
+
+      <div id="checklistTab" class="tab-content active">
+        <div class="checklist-header">
+          <div>
+            <h2>Bank-Ready Checklist</h2>
+            <p class="subtext" id="readinessText">Complete 5 steps to unlock</p>
+          </div>
+          <div class="checklist-cta">
+            <button type="button" id="saveChecklistBtn" class="ghost-btn" disabled>Save</button>
+            <button type="button" id="printBtn" class="primary-btn" disabled>Print / PDF</button>
+          </div>
         </div>
+        <div class="progress-track" aria-hidden="true">
+          <div id="readinessFill" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <div id="checklistBody" class="checklist-body">
+          <div class="empty-state">
+            <div class="empty-icon" aria-hidden="true">📄</div>
+            <h3>Ready in under 2 minutes</h3>
+            <p>Answer the 5 guided questions to generate your personalized bank document checklist.</p>
+            <ul>
+              <li>Education (Vidya Lakshmi), Business (MUDRA), Agriculture (KCC), and Housing (PMAY).</li>
+              <li>Automatic RBI collateral-free threshold check.</li>
+              <li>Actionable recovery steps if a bank rejected your loan.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div id="savedTab" class="tab-content">
+        <div class="checklist-header">
+          <div>
+            <h2>My Saved Applications</h2>
+            <p class="subtext">Sync your checklists securely across sessions</p>
+          </div>
+        </div>
+        <div id="savedBody" class="saved-body"></div>
       </div>
     </aside>
   </main>
+
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button type="button" class="mobile-nav-btn active" data-mobile-view="chat">
+      <span>💬</span><small>Assistant</small>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-mobile-view="checklist">
+      <span>📋</span><small>Checklist</small>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-mobile-view="saved">
+      <span>🗂️</span><small>Saved</small>
+    </button>
+    <button type="button" class="mobile-nav-btn" id="mobileAuthNavBtn">
+      <span>👤</span><small id="mobileAuthLabel">Sign In</small>
+    </button>
+  </nav>
+
+  <div id="authModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="authModalTitle">Welcome to Kaagaz Saathi</h2>
+        <button type="button" id="closeAuthBtn" class="icon-close" aria-label="Close modal">✕</button>
+      </div>
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-auth-mode="login">Sign In</button>
+        <button type="button" class="auth-tab" data-auth-mode="register">Create Account</button>
+      </div>
+      <form id="authForm" class="auth-form">
+        <div id="nameFieldGroup" class="field hidden">
+          <label for="authName">Full Name</label>
+          <input type="text" id="authName" maxlength="60" placeholder="e.g., Popuri Revanth" />
+        </div>
+        <div class="field">
+          <label for="authEmail">Email Address</label>
+          <input type="email" id="authEmail" required placeholder="you@example.com" />
+        </div>
+        <div class="field">
+          <label for="authPassword">Password</label>
+          <input type="password" id="authPassword" required minlength="6" placeholder="Minimum 6 characters" />
+        </div>
+        <p id="authError" class="form-error hidden" role="alert"></p>
+        <button type="submit" id="authSubmitBtn" class="primary-btn full-width">Sign In</button>
+      </form>
+      <p class="auth-note">Protected by scrypt password hashing, HttpOnly signed sessions, and rate limiting.</p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script src="/js/app.js"></script>
 </body>
