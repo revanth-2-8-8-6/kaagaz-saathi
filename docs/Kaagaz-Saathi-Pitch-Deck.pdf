@@ -1,0 +1,100 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Length 1253 >>
+stream
+BT
+/F2 22 Tf 1 0 0 1 55 750 Tm (Kaagaz Saathi - Pitch Deck) Tj
+/F1 14 Tf 1 0 0 1 55 720 Tm (Multilingual Voice & Chat Loan Document Assistant) Tj
+/F1 11 Tf 1 0 0 1 55 698 Tm (Team: Popuri Revanth \(Andhra Pradesh / Telangana\)) Tj
+/F1 11 Tf 1 0 0 1 55 679 Tm (Theme: Public Infrastructure and Civic Services / Everyday Access) Tj
+/F2 15 Tf 1 0 0 1 55 642 Tm (1. PROBLEM AND SOLUTION) Tj
+/F2 12 Tf 1 0 0 1 55 619 Tm (Problem:) Tj
+/F1 11 Tf 1 0 0 1 55 599 Tm (- First-time borrowers \(students, street vendors, farmers\) face repeated bank) Tj
+/F1 11 Tf 1 0 0 1 55 580 Tm (  visits and loan rejections due to missing paperwork and English-only forms.) Tj
+/F1 11 Tf 1 0 0 1 55 561 Tm (- Many citizens do not know RBI collateral-free limits \(Rs 4L Education,) Tj
+/F1 11 Tf 1 0 0 1 55 542 Tm (  Rs 10L MUDRA, Rs 1.6L KCC\) and end up paying middlemen or informal lenders.) Tj
+/F2 12 Tf 1 0 0 1 55 505 Tm (Solution:) Tj
+/F1 11 Tf 1 0 0 1 55 485 Tm (- Kaagaz Saathi is a voice-and-chat assistant in Telugu, Hindi, and English.) Tj
+/F1 11 Tf 1 0 0 1 55 466 Tm (- In 5 simple questions \(< 2 minutes\), it generates a personalized, printable) Tj
+/F1 11 Tf 1 0 0 1 55 447 Tm (  Bank-Ready Document Checklist, collateral check, and rejection recovery plan.) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 1508 >>
+stream
+BT
+/F2 15 Tf 1 0 0 1 55 750 Tm (2. WHO IT IS FOR) Tj
+/F1 11 Tf 1 0 0 1 55 727 Tm (- Primary Users: First-generation college students \(Vidya Lakshmi\), micro-) Tj
+/F1 11 Tf 1 0 0 1 55 708 Tm (  entrepreneurs & kirana/tailor shop owners \(PMMY MUDRA\), smallholder farmers) Tj
+/F1 11 Tf 1 0 0 1 55 689 Tm (  \(Kisan Credit Card\), and affordable housing applicants \(PMAY\).) Tj
+/F1 11 Tf 1 0 0 1 55 670 Tm (- Market Size: Over 63 million MSMEs, 140+ million farming households, and) Tj
+/F1 11 Tf 1 0 0 1 55 651 Tm (  40+ million higher-education students across India; initial focus on) Tj
+/F1 11 Tf 1 0 0 1 55 632 Tm (  Telugu and Hindi speaking states \(350M+ combined population\).) Tj
+/F2 15 Tf 1 0 0 1 55 595 Tm (3. WHAT IT DEPENDS ON & FALLBACKS) Tj
+/F1 11 Tf 1 0 0 1 55 572 Tm (- Core Engine: 100% deterministic, zero-dependency Node.js NLU parser & state) Tj
+/F1 11 Tf 1 0 0 1 55 553 Tm (  machine. Runs locally with zero paid API keys and zero external LLM costs.) Tj
+/F1 11 Tf 1 0 0 1 55 534 Tm (- Voice Layer: Browser-native Web Speech API \(en-IN, hi-IN, te-IN\).) Tj
+/F1 11 Tf 1 0 0 1 55 515 Tm (  Fallback: If voice is unavailable or noisy, 1-tap quick-reply chips and) Tj
+/F1 11 Tf 1 0 0 1 55 496 Tm (  multilingual text input \(including Hinglish/Tenglish\) work identically.) Tj
+/F1 11 Tf 1 0 0 1 55 477 Tm (- Optional AI Keys: External LLMs are strictly optional; if they become) Tj
+/F1 11 Tf 1 0 0 1 55 458 Tm (  costly or stop working, the app continues operating at 100% capacity.) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 925 >>
+stream
+BT
+/F2 15 Tf 1 0 0 1 55 750 Tm (4. LAUNCH PLAN) Tj
+/F2 12 Tf 1 0 0 1 55 727 Tm (Phase 1 - First 1,000 Users \(Months 1-2\):) Tj
+/F1 11 Tf 1 0 0 1 55 707 Tm (- Partner with college financial-aid desks, Common Service Centres \(CSCs\),) Tj
+/F1 11 Tf 1 0 0 1 55 688 Tm (  and local self-help groups in Andhra Pradesh and Telangana.) Tj
+/F1 11 Tf 1 0 0 1 55 669 Tm (- Deploy QR-code posters at bank branches and MeeSeva / CSC centers linking) Tj
+/F1 11 Tf 1 0 0 1 55 650 Tm (  directly to the mobile web app \(no app download required\).) Tj
+/F2 12 Tf 1 0 0 1 55 613 Tm (Phase 2 - Growth & Scale \(Months 3-6\):) Tj
+/F1 11 Tf 1 0 0 1 55 593 Tm (- Add more regional languages \(Tamil, Kannada, Marathi, Bengali\).) Tj
+/F1 11 Tf 1 0 0 1 55 574 Tm (- Add WhatsApp Business bot integration for rural low-bandwidth reach.) Tj
+/F1 11 Tf 1 0 0 1 55 555 Tm (- Track checklist-to-sanction completion rates with NGO & Bank partners.) Tj
+ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 9 0 R >>
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000128 00000 n 
+0000000198 00000 n 
+0000000273 00000 n 
+0000001578 00000 n 
+0000001714 00000 n 
+0000003274 00000 n 
+0000003410 00000 n 
+0000004386 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R >>
+startxref
+4523
+%%EOF

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kaagaz Saathi — Multilingual Loan &amp; Document Assistant</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">KS</div>
+      <div>
+        <h1>Kaagaz Saathi <span class="brand-sub">कागज़ साथी · కాగజ్ సాథీ</span></h1>
+        <p class="tagline" id="tagline">Voice &amp; chat loan document readiness in English, Hindi &amp; Telugu</p>
+      </div>
+    </div>
+    <div class="controls">
+      <span class="status-pill" id="engineStatus" title="Engine mode">Checking mode...</span>
+      <div class="lang-switch" role="group" aria-label="Language selector">
+        <button type="button" class="lang-btn active" data-lang="en">English</button>
+        <button type="button" class="lang-btn" data-lang="hi">हिन्दी</button>
+        <button type="button" class="lang-btn" data-lang="te">తెలుగు</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="chat-panel" aria-label="Conversation">
+      <div class="chat-header">
+        <span id="stepBadge" class="step-badge">Step 1 of 5</span>
+        <div class="chat-actions">
+          <button type="button" id="ttsToggle" class="ghost-btn" aria-pressed="false">🔊 Voice Off</button>
+          <button type="button" id="restartBtn" class="ghost-btn">↺ Restart</button>
+        </div>
+      </div>
+
+      <div id="messages" class="messages" role="log" aria-live="polite"></div>
+
+      <div id="quickReplies" class="quick-replies" aria-label="Suggested answers"></div>
+
+      <form id="chatForm" class="composer">
+        <button type="button" id="micBtn" class="mic-btn" title="Speak your answer" aria-label="Voice input">🎤</button>
+        <input
+          type="text"
+          id="chatInput"
+          maxlength="500"
+          autocomplete="off"
+          placeholder="Type or speak in English, Hindi, or Telugu..."
+          aria-label="Message input"
+        />
+        <button type="submit" id="sendBtn" class="send-btn">Send</button>
+      </form>
+    </section>
+
+    <aside class="checklist-panel" aria-label="Document Checklist">
+      <div class="checklist-header">
+        <h2 id="checklistTitle">Bank-Ready Document Checklist</h2>
+        <button type="button" id="printBtn" class="primary-btn" disabled>Print / Save Summary</button>
+      </div>
+      <div id="checklistBody" class="checklist-body">
+        <div class="empty-state" id="emptyChecklist">
+          <p>Answer the 5 quick questions on the left to generate your personalized bank document checklist.</p>
+          <ul>
+            <li>Works for Education, Business (MUDRA), Agriculture (KCC), and Home loans.</li>
+            <li>Detects collateral-free limits automatically.</li>
+            <li>Provides recovery steps if a bank rejected your application.</li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

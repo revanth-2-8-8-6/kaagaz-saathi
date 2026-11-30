@@ -1,0 +1,23 @@
+{
+  "name": "kaagaz-saathi",
+  "version": "1.0.0",
+  "description": "Multilingual (Telugu, Hindi, English) voice and chat civic loan & document readiness assistant",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/*.test.js",
+    "lint": "node --check server/config.js server/parsers.js server/schemes.js server/engine.js server/index.js public/js/app.js"
+  },
+  "keywords": [
+    "civic-tech",
+    "multilingual",
+    "telugu",
+    "hindi",
+    "loan-assistant",
+    "accessibility"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
